@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle Universal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #1a1c23; font-family: Arial, sans-serif; }
+        .btn { transition: all 0.1s; }
+        .btn:active { transform: scale(0.95); opacity: 0.8; }
+    </style>
+</head>
+<body class="text-white min-h-screen select-none">
+
+    <!-- TELA DE ESCOLHER MARCA -->
+    <div id="telaMarca" class="p-6 pt-12">
+        <div class="text-center mb-10">
+            <div class="text-5xl mb-4">📺</div>
+            <h1 class="text-4xl font-bold">CONTROLE UNIVERSAL</h1>
+            <p class="text-gray-400 mt-3 text-lg">Escolha sua marca:</p>
+        </div>
+
+        <div class="space-y-4 max-w-md mx-auto">
+            <button onclick="usarMarca('Samsung')" class="btn w-full bg-gray-700 py-4 rounded-xl text-xl">Samsung</button>
+            <button onclick="usarMarca('LG')" class="btn w-full bg-gray-700 py-4 rounded-xl text-xl">LG</button>
+            <button onclick="usarMarca('Philips')" class="btn w-full bg-gray-700 py-4 rounded-xl text-xl">Philips</button>
+            <button onclick="usarMarca('TCL')" class="btn w-full bg-gray-700 py-4 rounded-xl text-xl">TCL</button>
+            <button onclick="usarMarca('Sony')" class="btn w-full bg-gray-700 py-4 rounded-xl text-xl">Sony</button>
+            <button onclick="usarMarca('Panasonic')" class="btn w-full bg-gray-700 py-4 rounded-xl text-xl">Panasonic</button>
+            <button onclick="usarMarca('Philco')" class="btn w-full bg-gray-700 py-4 rounded-xl text-xl">Philco</button>
+            <button onclick="usarMarca('AOC')" class="btn w-full bg-gray-700 py-4 rounded-xl text-xl">AOC</button>
+        </div>
+    </div>
+
+    <!-- TELA DO CONTROLE -->
+    <div id="telaControle" class="hidden p-6 pt-8">
+        <div class="flex justify-between items-center mb-8">
+            <h2 id="nomeMarca" class="text-2xl font-bold">TV: </h2>
+            <button onclick="voltar()" class="btn bg-blue-600 px-5 py-2 rounded-lg text-lg">Voltar</button>
+        </div>
+
+        <!-- 🟢 NOVO: BOTÕES LIGAR E DESLIGAR SEPARADOS -->
+        <div class="flex justify-center gap-6 mb-8">
+            <button onclick="ligarTV()" class="btn w-28 h-28 bg-green-600 rounded-full text-2xl font-bold shadow-lg">LIGAR</button>
+            <button onclick="desligarTV()" class="btn w-28 h-28 bg-red-600 rounded-full text-2xl font-bold shadow-lg">DESLIGAR</button>
+        </div>
+
+        <!-- GRID PRINCIPAL -->
+        <div class="grid grid-cols-3 gap-5 max-w-xs mx-auto mb-8">
+            <button onclick="enviar(1)" class="btn h-20 bg-white text-black rounded-xl text-xl font-bold shadow">VOL +</button>
+            <button onclick="enviar(5)" class="btn h-20 bg-yellow-400 text-black rounded-xl text-xl font-bold shadow">MUDO</button>
+            <button onclick="enviar(3)" class="btn h-20 bg-white text-black rounded-xl text-xl font-bold shadow">CH +</button>
+            
+            <button onclick="enviar(2)" class="btn h-20 bg-white text-black rounded-xl text-xl font-bold shadow">VOL -</button>
+            <button onclick="enviar(6)" class="btn h-20 bg-cyan-400 text-black rounded-xl text-xl font-bold shadow">MENU</button>
+            <button onclick="enviar(4)" class="btn h-20 bg-white text-black rounded-xl text-xl font-bold shadow">CH -</button>
+        </div>
+
+        <!-- TECLADO NUMÉRICO -->
+        <div class="grid grid-cols-3 gap-4 max-w-xs mx-auto">
+            <button onclick="enviar(7)" class="btn h-16 bg-white text-black rounded-xl text-xl font-bold shadow">1</button>
+            <button onclick="enviar(8)" class="btn h-16 bg-white text-black rounded-xl text-xl font-bold shadow">2</button>
+            <button onclick="enviar(9)" class="btn h-16 bg-white text-black rounded-xl text-xl font-bold shadow">3</button>
+            <button onclick="enviar(10)" class="btn h-16 bg-white text-black rounded-xl text-xl font-bold shadow">4</button>
+            <button onclick="enviar(11)" class="btn h-16 bg-white text-black rounded-xl text-xl font-bold shadow">5</button>
+            <button onclick="enviar(12)" class="btn h-16 bg-white text-black rounded-xl text-xl font-bold shadow">6</button>
+            <button onclick="enviar(13)" class="btn h-16 bg-white text-black rounded-xl text-xl font-bold shadow">7</button>
+            <button onclick="enviar(14)" class="btn h-16 bg-white text-black rounded-xl text-xl font-bold shadow">8</button>
+            <button onclick="enviar(15)" class="btn h-16 bg-white text-black rounded-xl text-xl font-bold shadow">9</button>
+            <button onclick="enviar(16)" class="btn col-span-3 h-16 bg-white text-black rounded-xl text-xl font-bold shadow">0</button>
+        </div>
+
+        <!-- STATUS -->
+        <div id="status" class="mt-8 p-3 bg-gray-700 rounded-lg text-center text-sm max-w-md mx-auto">Pronto 📡</div>
+    </div>
+
+    <script>
+        // CÓDIGOS: [LIGAR, DESLIGAR, VOL+, VOL-, CH+, CH-, MUDO, MENU, 1,2,3,4,5,6,7,8,9,0]
+        const codigos = {
+            Samsung: ["0000000111100001","0000000111100002","0000000111100010","0000000111100100","0000000111101000","0000000111101001","0000000111101010","0000000111101100","0000000111110000","0000000111110001","0000000111110010","0000000111110011","0000000111110100","0000000111110101","0000000111110110","0000000111110111","0000000111111000","0000000111111001"],
+            LG: ["0000000011010101","0000000011010102","0000000011010110","0000000011011000","0000000011011001","0000000011011010","0000000011011100","0000000011011101","0000000011100000","0000000011100001","0000000011100010","0000000011100011","0000000011100100","0000000011100101","0000000011100110","0000000011100111","0000000011101000","0000000011101001"],
+            Philips: ["0000000111010000","0000000111010002","0000000111000001","0000000111000010","0000000111000100","0000000111000101","0000000111001000","0000000111001001","0000000111010001","0000000111010010","0000000111010011","0000000111010100","0000000111010101","0000000111010110","0000000111010111","0000000111011000","0000000111011001","0000000111011010"],
+            TCL: ["0000000101100001","0000000101100002","0000000101100010","0000000101100100","0000000101101000","0000000101101001","0000000101101010","0000000101101100","0000000101110000","0000000101110001","0000000101110010","0000000101110011","0000000101110100","0000000101110101","0000000101110110","0000000101110111","0000000101111000","0000000101111001"],
+            Sony: ["0000000001101001","0000000001101002","0000000001101010","0000000001101100","0000000001101101","0000000001101110","0000000001110000","0000000001110001","0000000001110010","0000000001110011","0000000001110100","0000000001110101","0000000001110110","0000000001110111","0000000001111000","0000000001111001","0000000001111010","0000000001111011"],
+            Panasonic: ["0000001101100101","0000001101100102","0000001101100110","0000001101101000","0000001101101001","0000001101101010","0000001101101100","0000001101101101","0000001101110000","0000001101110001","0000001101110010","0000001101110011","0000001101110100","0000001101110101","0000001101110110","0000001101110111","0000001101111000","0000001101111001"],
+            Philco: ["0000000110010001","0000000110010002","0000000110010010","0000000110010100","0000000110011000","0000000110011001","0000000110011010","0000000110011100","0000000110100000","0000000110100001","0000000110100010","0000000110100011","0000000110100100","0000000110100101","0000000110100110","0000000110100111","0000000110101000","0000000110101001"],
+            AOC: ["0000000100100001","0000000100100002","0000000100100010","0000000100100100","0000000100101000","0000000100101001","0000000100101010","0000000100101100","0000000100110000","0000000100110001","0000000100110010","0000000100110011","0000000100110100","0000000100110101","0000000100110110","0000000100110111","0000000100111000","0000000100111001"]
+        };
+
+        let marcaAtual = [];
+        let nomeMarcaAtual = "";
+
+        function usarMarca(nome) {
+            marcaAtual = codigos[nome];
+            nomeMarcaAtual = nome;
+            document.getElementById("nomeMarca").innerText = "TV: " + nome;
+            document.getElementById("telaMarca").classList.add("hidden");
+            document.getElementById("telaControle").classList.remove("hidden");
+            status("✅ Pronto para usar - " + nome);
+        }
+
+        function voltar() {
+            document.getElementById("telaControle").classList.add("hidden");
+            document.getElementById("telaMarca").classList.remove("hidden");
+            status("Escolha uma marca ⚙️");
+        }
+
+        // FUNÇÕES SEPARADAS
+        function ligarTV() {
+            if (!marcaAtual[0]) return;
+            enviarCodigo(marcaAtual[0], "LIGAR");
+        }
+
+        function desligarTV() {
+            if (!marcaAtual[1]) return;
+            enviarCodigo(marcaAtual[1], "DESLIGAR");
+        }
+
+        function enviar(indice) {
+            // Ajusta índice por causa do ligar/desligar separados
+            if (!marcaAtual[indice + 2]) return;
+            enviarCodigo(marcaAtual[indice + 2], "COMANDO");
+        }
+
+        function enviarCodigo(codigo, acao) {
+            status("📡 " + acao + ": " + codigo);
+            if (window.AndroidIrEmitter) {
+                window.AndroidIrEmitter.transmit(38000, converterParaPulsos(codigo));
+            }
+        }
+
+        function converterParaPulsos(str) {
+            let pulsos = [];
+            for(let c of str) pulsos.push(c === '1' ? 560 : 560);
+            return pulsos;
+        }
+
+        function status(texto) {
+            document.getElementById("status").innerText = texto;
+        }
+    </script>
+</body>
+</html>
